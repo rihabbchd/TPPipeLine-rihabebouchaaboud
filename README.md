@@ -9,7 +9,8 @@ Pipeline Jenkins (Build, Run, Test) pour un projet Java simple.
 
 ## Environnement
 - Dépôt GitHub : https://github.com/rihabbchd/TPPipeLine-rihabebouchaaboud
-- Jenkins : (lien fourni par l'enseignant)
+- Jenkins : installé en local (Windows), http://localhost:8080
+- JDK : Eclipse Adoptium 25
 
 ## Captures d'exécution
 
@@ -19,8 +20,19 @@ Pipeline Jenkins (Build, Run, Test) pour un projet Java simple.
 ### Configuration du job
 ![Configuration](captures/02-config-job.png)
 
-### Stage View
-![Stage View](captures/03-stage-view.png)
+### Historique des builds
+![Historique](captures/03-historique-builds.png)
 
-### Console Output
-![Console](captures/04-console.png)
+### Stages (build #5 réussi)
+![Stages](captures/03-stage-view.png)
+
+### Console Output du build #5 (réussi)
+![Console début](captures/04b-console-debut.png)
+![Console fin](captures/04-console.png)
+
+### Build #3 en échec (javac introuvable)
+![Echec](captures/05-echec-javac.png)
+
+## Difficultés rencontrées
+1. `sh` n'existe pas sur Windows, remplacé par `bat` dans le Jenkinsfile.
+2. `javac` introuvable par le service Jenkins (PATH différent), résolu avec `withEnv` pour ajouter le chemin du JDK.
