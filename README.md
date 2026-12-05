@@ -1,38 +1,19 @@
-﻿# TPPipeLine-rihabebouchaaboud
+# TP JenkinsPipeLine
 
-## Description
-Pipeline Jenkins (Build, Run, Test) pour un projet Java simple.
+Pipeline Jenkins (Jenkins dans Docker) avec un agent Docker `my-maven-git:latest` et Maven.
 
-## Structure du projet
-- `src/main/java/maven/Hello.java` : programme Java
-- `Jenkinsfile` : script du pipeline (stages Build, Run, Test)
+## Stages
+1. **Checkout** : clone de https://github.com/simoks/java-maven
+2. **Build** : `mvn clean test package` puis `java -jar target/maven-1.1.1-SNAPSHOT.jar`
 
-## Environnement
-- Dépôt GitHub : https://github.com/rihabbchd/TPPipeLine-rihabebouchaaboud
-- Jenkins : installé en local (Windows), http://localhost:8080
-- JDK : Eclipse Adoptium 25
-
-## Captures d'exécution
-
-### Dépôt GitHub
-![Dépôt GitHub](captures/05-github-repo.png)
-
+## Captures
 ### Configuration du job
-![Configuration](captures/02-config-job.png)
+![config](captures/docker-config.png)
+### Build #1 en échec (nom du jar : 0.0.1 au lieu de 1.1.1)
+![echec](captures/docker-build1-echec.png)
+### Build #2 réussi
+![status](captures/docker-build2-status.png)
+![console](captures/docker-build2-console-debut.png)
+![success](captures/docker-build2-success.png)
 
-### Stages : historique des builds (#1 à #4 en échec, #5 réussi)
-![Stages](captures/03-stage-view.png)
-
-### Build #5 réussi
-![Build 5](captures/03b-build-5.png)
-
-### Console Output du build #5 (réussi)
-![Console début](captures/04b-console-debut.png)
-![Console fin](captures/04-console.png)
-
-### Build #3 en échec (javac introuvable)
-![Echec](captures/05-echec-javac.png)
-
-## Difficultés rencontrées
-1. `sh` n'existe pas sur Windows, remplacé par `bat` dans le Jenkinsfile.
-2. `javac` introuvable par le service Jenkins (PATH différent), résolu avec `withEnv` pour ajouter le chemin du JDK.
+Détails dans `rapport.pdf`.
