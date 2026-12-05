@@ -15,16 +15,16 @@ Pipeline Jenkins (Build, Run, Test) pour un projet Java simple.
 ## Captures d'exécution
 
 ### Dépôt GitHub
-![Dépôt GitHub](captures/01-github-repo.png)
+![Dépôt GitHub](captures/05-github-repo.png)
 
 ### Configuration du job
 ![Configuration](captures/02-config-job.png)
 
-### Historique des builds
-![Historique](captures/03-historique-builds.png)
-
-### Stages (build #5 réussi)
+### Stages : historique des builds (#1 à #4 en échec, #5 réussi)
 ![Stages](captures/03-stage-view.png)
+
+### Build #5 réussi
+![Build 5](captures/03b-build-5.png)
 
 ### Console Output du build #5 (réussi)
 ![Console début](captures/04b-console-debut.png)
