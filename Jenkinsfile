@@ -1,29 +1,35 @@
 pipeline {
-    agent any
+    agent {
+        docker {
+            // Image contenant Maven et Git
+            image 'my-maven-git:latest'
+            // Pour réutiliser le cache Maven local entre builds
+            args '-v $HOME/.m2:/root/.m2'
+        }
+    }
 
     stages {
+        stage('Checkout') {
+            steps {
+                // clean the directory
+                sh "rm -rf *"
+                // Checkout the Git repository
+                sh "git clone https://github.com/simoks/java-maven.git"
+            }
+        }
         stage('Build') {
             steps {
-                withEnv(["PATH+JDK=c:\\Users\\Dell\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-25.0.2.10-hotspot\\bin"]) {
-                    echo 'Compilation du projet'
-                    bat 'if not exist out mkdir out'
-                    bat 'javac -d out src\\main\\java\\maven\\Hello.java'
+                script {
+                    def currentDir = pwd()
+                    echo "Current directory: ${currentDir}"
+
+                    // Navigate to the directory containing the Maven project
+                    dir('java-maven/maven') {
+                        // Run Maven commands
+                        sh 'mvn clean test package'
+                        sh "java -jar target/maven-0.0.1-SNAPSHOT.jar"
+                    }
                 }
-            }
-        }
-        stage('Run') {
-            steps {
-                withEnv(["PATH+JDK=c:\\Users\\Dell\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-25.0.2.10-hotspot\\bin"]) {
-                    echo 'Execution du programme'
-                    bat 'java -cp out maven.Hello > result.txt'
-                }
-            }
-        }
-        stage('Test') {
-            steps {
-                echo 'Affichage du resultat'
-                bat 'type result.txt'
-                bat 'dir result.txt'
             }
         }
     }
