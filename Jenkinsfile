@@ -4,15 +4,19 @@ pipeline {
     stages {
         stage('Build') {
             steps {
-                echo 'Compilation du projet'
-                bat 'if not exist out mkdir out'
-                bat 'javac --release 8 -d out src\\main\\java\\maven\\Hello.java'
+                withEnv(["PATH+JDK=c:\\Users\\Dell\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-25.0.2.10-hotspot\\bin"]) {
+                    echo 'Compilation du projet'
+                    bat 'if not exist out mkdir out'
+                    bat 'javac -d out src\\main\\java\\maven\\Hello.java'
+                }
             }
         }
         stage('Run') {
             steps {
-                echo 'Execution du programme'
-                bat 'java -cp out maven.Hello > result.txt'
+                withEnv(["PATH+JDK=c:\\Users\\Dell\\AppData\\Local\\Programs\\Eclipse Adoptium\\jdk-25.0.2.10-hotspot\\bin"]) {
+                    echo 'Execution du programme'
+                    bat 'java -cp out maven.Hello > result.txt'
+                }
             }
         }
         stage('Test') {
