@@ -31,11 +31,11 @@ pipeline {
     post {
         success {
             slackSend(channel: '#jenkins-notifications', color: 'good', tokenCredentialId: 'slack-token', botUser: true,
-                message: "SUCCES : ${env.JOB_NAME} build # ()")
+                message: 'SUCCES : ' + env.JOB_NAME + ' build #' + env.BUILD_NUMBER + ' ' + env.BUILD_URL)
         }
         failure {
             slackSend(channel: '#jenkins-notifications', color: 'danger', tokenCredentialId: 'slack-token', botUser: true,
-                message: "ECHEC : ${env.JOB_NAME} build # ()")
+                message: 'ECHEC : ' + env.JOB_NAME + ' build #' + env.BUILD_NUMBER + ' ' + env.BUILD_URL)
         }
     }
 }
